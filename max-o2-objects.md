@@ -9,7 +9,13 @@ If there are multiple o2send and o2sendcmd objects, the first one to provide an 
 ## o2sendcmd [applicationName [master]]
 is exactly like o2send except it sends messages via TCP.
 
-## Message Format
+## o2status [servicename]
+provides the status of a service. If servicename is provided after "o2status" (or edited), it is equivalent to sending servicename to inlet 2.
+  - inlet 1 - any input, including Bang, gets the current status of the service.
+  - inlet 2 - the service name
+Output values are: -1 (the service is unknown), 0 (the service is local, clock sync is not established), 1 (the service is remote, clock sync is not established; perhaps the local or remote process has clock sync, but not both), 4 (the service is local and clock sync is established), 5 (the service is remote and clock sync is established). 
+
+# Message Format
 Inlet 1 receives a list consisting of
   - a full O2 address, e.g. /service1/node1/node2 or !service1/freq
   - a timestamp, which may be 0.0
