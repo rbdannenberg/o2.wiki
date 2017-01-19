@@ -1,0 +1,6 @@
+o2send [applicationName [master]]
+   - inlet 1: a message (see message format below)
+   - inlet 2: a string (applicationName) or an integer. Providing an optional application name after "o2send" is equivalent to creating the object with "o2send", then sending applicationName to this inlet. If an empty string arrives at this inlet, O2 is shut down (if running). If a non-empty applicationName arrives at the inlet, and an applicationName has not already been provided, O2 is initialized with the applicationName. If O2 has already been initialized with a different applicationName, O2 is shut down and restarted with the new applicationName. Providing the optional word "master" after "o2send" and an application name is equivalent to creating the object wtih "o2send", sending the applicationName, then sending an integer to this inlet. If the input is an integer and O2 is initialized, this O2 process becomes the master clock. Once the process becomes the master clock, this state cannot be revoked except by changing applicationName, which forces O2 to be shut down. After O2 is restarted, it will become the master again if "master" was indicated; otherwise, it will become the master if an integer is sent to this inlet.
+
+message format
+
