@@ -17,3 +17,11 @@ The service property is transmitted to all other o2 processes, and can be querie
 
 Gets a property from a service. If the service or its property do not exist, NULL is returned. If a string is returned, it must be freed eventually with `O2_FREE()`.
 
+# Queries
+
+O2 messages should allow one to query properties of other services and processes:
+
+    /service/_process reply-to    -- send the process name (also a service) to reply-to (a path)
+    /process/_rtt reply-to        -- send the clock-sync round trip time for this process to reply-to (a path)
+
+
