@@ -4,7 +4,7 @@ A client should be able to find out what services are available:
     int o2_service_count(); // return the number of services
     int o2_get_services(int maxlen, char **services); // copy service names into services
 
-A count is returned from o2_get_services. The strings copied to services must be eventually freed with O2_FREE() as they are copied to the heap. (Services might disappear and be deallocated, which is why o2_get_services() has to make copies.)
+A count is returned from `o2_get_services`. The strings copied to services must be eventually freed with O2_FREE() as they are copied to the heap. (Services might disappear and be deallocated, which is why o2_get_services() has to make copies.)
 
 # Service Properties
 A client should be able to add attribute/value properties to services:
